@@ -5,9 +5,9 @@ Aplicación de consola desarrollada en Java aplicando los principios de la Progr
 ## Integrantes del equipo
 
 * **Maikell Eduardo Fernández López:** Diseño e implementación del modelo de dominio (`model`).
-* **[Nombre Integrante 2]:** Definición y manejo de excepciones personalizadas (`exception`).
-* **[Nombre Integrante 3]:** Implementación del almacenamiento temporal en memoria (`repository`) y las reglas de negocio (`service`).
-* **[Nombre Integrante 4]:** Desarrollo de la interfaz de usuario por consola y punto de entrada (`console`).
+* **Francisco Alejandro Velásquez Gamboa:** Definición y manejo de excepciones personalizadas (`exception`).
+* **Samantha Elena Hidalgo Flores:** Implementación del almacenamiento temporal en memoria (`repository`) y las reglas de negocio (`service`).
+* **Gabriel Jesus Khajikian Rodriguez:** Desarrollo de la interfaz de usuario por consola y punto de entrada (`console`).
 
 ## Estructura del proyecto
 
