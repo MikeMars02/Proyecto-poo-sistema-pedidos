@@ -31,7 +31,7 @@ src/
 
 1. **Clonar el repositorio y entrar a la carpeta raíz del proyecto:**
    ```bash
-   git clone [https://github.com/MikeMars02/Proyecto-poo-sistema-pedidos.git](https://github.com/MikeMars02/Proyecto-poo-sistema-pedidos.git)
+   git clone https://github.com/MikeMars02/Proyecto-poo-sistema-pedidos.git
    cd Proyecto-poo-sistema-pedidos
    ```
 
