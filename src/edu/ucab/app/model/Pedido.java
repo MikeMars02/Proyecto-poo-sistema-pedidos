@@ -27,7 +27,7 @@ public class Pedido {
         this.cliente = cliente;
         this.items = new ArrayList<>();
         this.estado = EstadoPedido.CREADO;
-        this.modalidadEntrega = new RetiroEstablecimiento(); // Modalidad por defecto
+        this.modalidadEntrega = new RetiroEstablecimiento();
     }
 
     public String getId() {
@@ -68,7 +68,6 @@ public class Pedido {
             throw new DatoInvalidoException("La cantidad solicitada debe ser mayor a cero.");
         }
 
-        // Verificar si el producto ya está en el pedido (Evitar duplicados dentro del pedido)
         for (ItemPedido item : items) {
             if (item.getProducto().equals(producto)) {
                 throw new DatoInvalidoException("El producto '" + producto.getDescripcion() + "' ya existe en el pedido.");
