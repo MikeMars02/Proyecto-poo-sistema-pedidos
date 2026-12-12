@@ -10,7 +10,6 @@ import java.util.List;
 import java.util.Scanner;
 
 public class MenuConsole {
-
     private final ClienteService clienteService;
     private final ProductoService productoService;
     private final PedidoService pedidoService;
@@ -43,17 +42,19 @@ public class MenuConsole {
                     break;
                 case "5":
                     salir = true;
-                    System.out.println("¡Gracias por usar el Sistema de Gestión de Pedidos!");
+                    System.out.println("\n¡Gracias por usar el Sistema de Gestión de Pedidos!");
+                    pausar(500);
                     break;
                 default:
                     System.out.println("Opción inválida. Intente de nuevo.");
+                    pausar(600);
             }
         }
     }
 
     private void mostrarMenuPrincipal() {
         System.out.println("\n==========================================");
-        System.out.println("   SISTEMA DE GESTIÓN DE PEDIDOS Y ENTREGAS");
+        System.out.println("  SISTEMA DE GESTIÓN DE PEDIDOS Y ENTREGAS");
         System.out.println("==========================================");
         System.out.println("1. Gestión de Clientes");
         System.out.println("2. Gestión de Productos");
@@ -77,8 +78,11 @@ public class MenuConsole {
                 String nombre = scanner.nextLine();
                 System.out.print("Correo electrónico: ");
                 String email = scanner.nextLine();
+                System.out.print("Procesando registro...");
+                pausar(400);
                 clienteService.registrarCliente(id, nombre, email);
-                System.out.println("--> Cliente registrado exitosamente.");
+                System.out.println("\n--> Cliente registrado exitosamente.");
+                pausarParaContinuar();
             } else if ("2".equals(op)) {
                 List<Cliente> clientes = clienteService.listarClientes();
                 if (clientes.isEmpty()) {
@@ -86,9 +90,11 @@ public class MenuConsole {
                 } else {
                     clientes.forEach(System.out::println);
                 }
+                pausarParaContinuar();
             }
         } catch (ProyectoException | IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
+            pausar(800);
         }
     }
 
@@ -106,8 +112,11 @@ public class MenuConsole {
                 String desc = scanner.nextLine();
                 System.out.print("Precio: ");
                 double precio = Double.parseDouble(scanner.nextLine());
+                System.out.print("Registrando producto...");
+                pausar(400);
                 productoService.registrarProducto(id, desc, precio);
-                System.out.println("--> Producto registrado exitosamente.");
+                System.out.println("\n--> Producto registrado exitosamente.");
+                pausarParaContinuar();
             } else if ("2".equals(op)) {
                 List<Producto> productos = productoService.listarProductos();
                 if (productos.isEmpty()) {
@@ -115,11 +124,14 @@ public class MenuConsole {
                 } else {
                     productos.forEach(System.out::println);
                 }
+                pausarParaContinuar();
             }
         } catch (NumberFormatException e) {
             System.err.println("ERROR: El precio debe ser un valor numérico válido.");
+            pausar(800);
         } catch (ProyectoException | IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
+            pausar(800);
         }
     }
 
@@ -143,6 +155,7 @@ public class MenuConsole {
                     String idC = scanner.nextLine();
                     pedidoService.crearPedido(idP, idC);
                     System.out.println("--> Pedido creado exitosamente en estado CREADO.");
+                    pausarParaContinuar();
                     break;
                 case "2":
                     System.out.print("ID del pedido: ");
@@ -153,6 +166,7 @@ public class MenuConsole {
                     int cant = Integer.parseInt(scanner.nextLine());
                     pedidoService.agregarProductoAPedido(idP, idProd, cant);
                     System.out.println("--> Producto agregado al pedido.");
+                    pausarParaContinuar();
                     break;
                 case "3":
                     System.out.print("ID del pedido: ");
@@ -161,6 +175,7 @@ public class MenuConsole {
                     idProd = scanner.nextLine();
                     pedidoService.eliminarProductoDePedido(idP, idProd);
                     System.out.println("--> Producto eliminado del pedido.");
+                    pausarParaContinuar();
                     break;
                 case "4":
                     System.out.print("ID del pedido: ");
@@ -172,30 +187,38 @@ public class MenuConsole {
                     else if ("3".equals(mod)) me = new EntregaExpress();
                     pedidoService.cambiarModalidadEntrega(idP, me);
                     System.out.println("--> Modalidad de entrega actualizada.");
+                    pausarParaContinuar();
                     break;
                 case "5":
                     System.out.print("ID del pedido: ");
                     idP = scanner.nextLine();
                     pedidoService.confirmarPedido(idP);
                     System.out.println("--> Pedido CONFIRMADO con éxito.");
+                    pausarParaContinuar();
                     break;
                 case "6":
                     System.out.print("ID del pedido: ");
                     idP = scanner.nextLine();
+                    System.out.print("Procesando pedido...");
+                    pausar(500);
                     pedidoService.procesarPedido(idP);
-                    System.out.println("--> Pedido PROCESADO con éxito.");
+                    System.out.println("\n--> Pedido PROCESADO con éxito.");
+                    pausarParaContinuar();
                     break;
                 case "7":
                     System.out.print("ID del pedido: ");
                     idP = scanner.nextLine();
                     pedidoService.cancelarPedido(idP);
                     System.out.println("--> Pedido CANCELADO.");
+                    pausarParaContinuar();
                     break;
             }
         } catch (NumberFormatException e) {
             System.err.println("ERROR: Ingrese un valor numérico entero válido.");
+            pausar(800);
         } catch (ProyectoException | IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
+            pausar(800);
         }
     }
 
@@ -214,11 +237,13 @@ public class MenuConsole {
                     String id = scanner.nextLine();
                     Pedido p = pedidoService.obtenerPedidoPorId(id);
                     System.out.println(p);
+                    pausarParaContinuar();
                     break;
                 case "2":
                     List<Pedido> todos = pedidoService.listarTodosLosPedidos();
                     if (todos.isEmpty()) System.out.println("No hay pedidos registrados.");
                     else todos.forEach(System.out::println);
+                    pausarParaContinuar();
                     break;
                 case "3":
                     System.out.print("ID del cliente: ");
@@ -226,6 +251,7 @@ public class MenuConsole {
                     List<Pedido> porCliente = pedidoService.listarPedidosPorCliente(idC);
                     if (porCliente.isEmpty()) System.out.println("El cliente no posee pedidos.");
                     else porCliente.forEach(System.out::println);
+                    pausarParaContinuar();
                     break;
                 case "4":
                     System.out.println("Seleccione estado: 1. CREADO | 2. CONFIRMADO | 3. PROCESADO | 4. CANCELADO");
@@ -237,10 +263,25 @@ public class MenuConsole {
                     List<Pedido> porEstado = pedidoService.listarPedidosPorEstado(ep);
                     if (porEstado.isEmpty()) System.out.println("No existen pedidos en estado " + ep);
                     else porEstado.forEach(System.out::println);
+                    pausarParaContinuar();
                     break;
             }
         } catch (ProyectoException | IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
+            pausar(800);
         }
+    }
+
+    private void pausar(int milisegundos) {
+        try {
+            Thread.sleep(milisegundos);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    private void pausarParaContinuar() {
+        System.out.print("\nPresione ENTER para continuar...");
+        scanner.nextLine();
     }
 }
