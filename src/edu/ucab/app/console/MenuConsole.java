@@ -91,7 +91,13 @@ public class MenuConsole {
                     clientes.forEach(System.out::println);
                 }
                 pausarParaContinuar();
+            } else {
+                System.out.println("Opción inválida. Volviendo al menú principal.");
+                pausar(600);
             }
+
+
+
         } catch (ProyectoException | IllegalArgumentException e) {
             System.err.println("ERROR: " + e.getMessage());
             pausar(800);
@@ -125,7 +131,11 @@ public class MenuConsole {
                     productos.forEach(System.out::println);
                 }
                 pausarParaContinuar();
+            } else {
+                System.out.println("Opción inválida. Volviendo al menú principal.");
+                pausar(600);
             }
+
         } catch (NumberFormatException e) {
             System.err.println("ERROR: El precio debe ser un valor numérico válido.");
             pausar(800);
@@ -182,9 +192,22 @@ public class MenuConsole {
                     idP = scanner.nextLine();
                     System.out.println("Seleccione modalidad: 1. Retiro ($0) | 2. Estándar ($5) | 3. Express ($10 + 5%)");
                     String mod = scanner.nextLine().trim();
-                    ModalidadEntrega me = new RetiroEstablecimiento();
-                    if ("2".equals(mod)) me = new EntregaEstandar();
-                    else if ("3".equals(mod)) me = new EntregaExpress();
+                    ModalidadEntrega me;
+                    switch (mod) {
+                        case "1":
+                            me = new RetiroEstablecimiento();
+                            break;
+                        case "2":
+                            me = new EntregaEstandar();
+                            break;
+                        case "3":
+                            me = new EntregaExpress();
+                            break;
+                        default:
+                            System.out.println("Modalidad inválida. No se realizaron cambios.");
+                            pausar(600);
+                            return;
+                    }
                     pedidoService.cambiarModalidadEntrega(idP, me);
                     System.out.println("--> Modalidad de entrega actualizada.");
                     pausarParaContinuar();
@@ -211,6 +234,10 @@ public class MenuConsole {
                     pedidoService.cancelarPedido(idP);
                     System.out.println("--> Pedido CANCELADO.");
                     pausarParaContinuar();
+                    break;
+                default:
+                    System.out.println("Opción inválida. Volviendo al menú principal.");
+                    pausar(600);
                     break;
             }
         } catch (NumberFormatException e) {
@@ -256,14 +283,33 @@ public class MenuConsole {
                 case "4":
                     System.out.println("Seleccione estado: 1. CREADO | 2. CONFIRMADO | 3. PROCESADO | 4. CANCELADO");
                     String st = scanner.nextLine().trim();
-                    EstadoPedido ep = EstadoPedido.CREADO;
-                    if ("2".equals(st)) ep = EstadoPedido.CONFIRMADO;
-                    else if ("3".equals(st)) ep = EstadoPedido.PROCESADO;
-                    else if ("4".equals(st)) ep = EstadoPedido.CANCELADO;
+                    EstadoPedido ep;
+                    switch (st) {
+                        case "1":
+                            ep = EstadoPedido.CREADO;
+                            break;
+                        case "2":
+                            ep = EstadoPedido.CONFIRMADO;
+                            break;
+                        case "3":
+                            ep = EstadoPedido.PROCESADO;
+                            break;
+                        case "4":
+                            ep = EstadoPedido.CANCELADO;
+                            break;
+                        default:
+                            System.out.println("Estado inválido. Volviendo al menú principal.");
+                            pausar(600);
+                            return;
+                    }
                     List<Pedido> porEstado = pedidoService.listarPedidosPorEstado(ep);
                     if (porEstado.isEmpty()) System.out.println("No existen pedidos en estado " + ep);
                     else porEstado.forEach(System.out::println);
                     pausarParaContinuar();
+                    break;
+                default:
+                    System.out.println("Opción inválida. Volviendo al menú principal.");
+                    pausar(600);
                     break;
             }
         } catch (ProyectoException | IllegalArgumentException e) {
