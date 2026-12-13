@@ -31,18 +31,22 @@ public class Pedido {
     }
 
     public String getId() {
+
         return id;
     }
 
     public Cliente getCliente() {
+
         return cliente;
     }
 
     public EstadoPedido getEstado() {
+
         return estado;
     }
 
     public ModalidadEntrega getModalidadEntrega() {
+
         return modalidadEntrega;
     }
 
@@ -97,11 +101,13 @@ public class Pedido {
 
 
     public double calcularCostoEnvio() {
+
         return modalidadEntrega.calcularCostoEntrega(calcularSubtotal());
     }
 
 
     public double calcularTotal() {
+
         return calcularSubtotal() + calcularCostoEnvio();
     }
 
@@ -121,12 +127,7 @@ public class Pedido {
 
 
     public void cancelar() throws OperacionNoPermitidaException {
-        if (this.estado == EstadoPedido.PROCESADO) {
-            throw new OperacionNoPermitidaException("No se puede cancelar un pedido que ya ha sido procesado.");
-        }
-        if (this.estado == EstadoPedido.CANCELADO) {
-            throw new OperacionNoPermitidaException("El pedido ya se encuentra cancelado.");
-        }
+        validarEstadoTransicion(EstadoPedido.CREADO, "cancelar");
         this.estado = EstadoPedido.CANCELADO;
     }
 
