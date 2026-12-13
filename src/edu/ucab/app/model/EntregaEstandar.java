@@ -9,12 +9,13 @@ public class EntregaEstandar implements ModalidadEntrega {
   }
 
   @Override
-  public double calcularCostoEntrega(souble subtotalPedido) {
+  public double calcularCostoEntrega(double subtotalPedido) {
     return COSTO_FIJO;
   }
 
   @Override
   public String toString() {
+
     return String.format("%s ($%.2f)", getNombre(), COSTO_FIJO);
   }
 }

@@ -15,7 +15,7 @@ public class EntregaExpress implements ModalidadEntrega {
   }
 
   @Override
-  public Sring toString() {
+  public String toString() {
     return getNombre() + " ($10.00 + 5% subtotal)";
   }
 }
