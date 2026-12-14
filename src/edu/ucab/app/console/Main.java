@@ -37,4 +37,3 @@ public class Main {
         }
     }
 }
-```[cite: 14, 15, 16]
