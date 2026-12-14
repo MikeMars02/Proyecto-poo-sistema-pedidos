@@ -25,7 +25,7 @@ public class Main {
             clienteService.registrarCliente("CLI-001", "María Rodríguez", "maria.rodriguez@email.com");
             clienteService.registrarCliente("CLI-002", "Carlos Gómez", "carlos.gomez@email.com");
 
-            productoService.registrarProducto("PROD-101", "Laptop HP 15\"", 750.00);
+            productoService.registrarProducto("PROD-101", "Laptop HP 15", 750.00);
             productoService.registrarProducto("PROD-102", "Mouse Inalámbrico Logitech", 25.00);
             productoService.registrarProducto("PROD-103", "Teclado Mecánico RGB", 60.00);
 
